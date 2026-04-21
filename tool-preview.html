@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Ads Audit Tool</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#0b1120;
+  color:white;
+}
+.progress-bar{
+  height:10px;
+  border-radius:999px;
+  background:#1e293b;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:#3b82f6;
+  transition:width 0.4s ease;
+}
+.card{
+  background:#111827;
+  border:1px solid #1f2937;
+}
+</style>
+</head>
+<body class="p-8">
+
+<div class="max-w-5xl mx-auto">
+
+  <h1 class="text-4xl font-bold mb-2">Google Ads Audit Tool</h1>
+  <p class="text-gray-400 mb-8">Upload CSV files and generate a beautiful audit report.</p>
+
+  <!-- Upload Section -->
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <div class="card p-6 rounded-2xl">
+      <h2 class="text-xl font-semibold mb-4">1. Upload Files</h2>
+
+      <label class="block mb-4">
+        <span class="text-sm text-gray-400">Campaign Report</span>
+        <input type="file" class="mt-2 block w-full text-sm">
+      </label>
+
+      <label class="block mb-4">
+        <span class="text-sm text-gray-400">Keywords Report</span>
+        <input type="file" class="mt-2 block w-full text-sm">
+      </label>
+
+      <label class="block mb-4">
+        <span class="text-sm text-gray-400">Ads Report</span>
+        <input type="file" class="mt-2 block w-full text-sm">
+      </label>
+
+      <label class="block">
+        <span class="text-sm text-gray-400">Search Terms Report</span>
+        <input type="file" class="mt-2 block w-full text-sm">
+      </label>
+    </div>
+
+    <!-- Analysis Section -->
+    <div class="card p-6 rounded-2xl">
+      <h2 class="text-xl font-semibold mb-4">2. Run Audit</h2>
+
+      <button onclick="runAudit()" class="bg-blue-600 hover:bg-blue-700 px-5 py-3 rounded-xl font-semibold w-full">
+        Run AI Audit
+      </button>
+
+      <div class="mt-6">
+        <p id="status" class="text-gray-400 mb-2">Waiting...</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Results -->
+  <div class="mt-10 card p-8 rounded-2xl hidden" id="resultsBox">
+
+    <h2 class="text-2xl font-bold mb-4">Audit Results</h2>
+
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+
+      <div class="p-4 rounded-xl bg-slate-900">
+        <p class="text-gray-400 text-sm">Overall Score</p>
+        <h3 class="text-3xl font-bold text-green-400">78/100</h3>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900">
+        <p class="text-gray-400 text-sm">Wasted Spend</p>
+        <h3 class="text-3xl font-bold text-red-400">$1,230</h3>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900">
+        <p class="text-gray-400 text-sm">CTR</p>
+        <h3 class="text-3xl font-bold text-blue-400">4.8%</h3>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-900">
+        <p class="text-gray-400 text-sm">Conversions</p>
+        <h3 class="text-3xl font-bold text-yellow-400">62</h3>
+      </div>
+
+    </div>
+
+    <h3 class="text-xl font-semibold mb-3">Top Recommendations</h3>
+
+    <ul class="space-y-3 text-gray-300">
+      <li>✅ Pause low Quality Score keywords below 4.</li>
+      <li>✅ Add negative keywords from wasted search terms.</li>
+      <li>✅ Improve ad headlines for CTR uplift.</li>
+      <li>✅ Reallocate budget to top converting campaigns.</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<script>
+function runAudit(){
+  let progress = 0;
+  const fill = document.getElementById("progressFill");
+  const status = document.getElementById("status");
+  const box = document.getElementById("resultsBox");
+
+  box.classList.add("hidden");
+
+  const steps = [
+    "Parsing files...",
+    "Checking campaigns...",
+    "Reviewing keywords...",
+    "Analyzing ad copy...",
+    "Calculating wasted spend...",
+    "Generating report..."
+  ];
+
+  let i = 0;
+
+  const timer = setInterval(()=>{
+    progress += 16;
+    fill.style.width = progress + "%";
+    status.innerText = steps[i];
+    i++;
+
+    if(progress >= 100){
+      clearInterval(timer);
+      status.innerText = "Completed!";
+      box.classList.remove("hidden");
+    }
+
+  },700);
+}
+</script>
+
+</body>
+</html>
